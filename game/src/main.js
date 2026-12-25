@@ -100,6 +100,7 @@ window.addEventListener('keydown', e=>{
   if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
 });
 window.addEventListener('keyup', e=> keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur', ()=>{ keys.clear(); state.walkTarget=null; });
 canvas.addEventListener('pointerdown', e=>{
   if (state.mode==='title'){ startGame(); return; }
   if (state.dialogue){ advanceDialogue(); return; }
@@ -170,6 +171,7 @@ function frame(now){
     }
     const len=Math.hypot(dx,dy);
     pl.moving = len>0.01;
+    if (pl.moving && Math.abs(dx)>0.01) pl.face = dx>0 ? 1 : -1;
     if (pl.moving){
       const speed=(keys.has('shift')?8.5:5.2)*dt/len;
       const nx=pl.x+dx*speed, ny=pl.y+dy*speed;
